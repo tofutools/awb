@@ -25,7 +25,7 @@ runs:
     - name: Set up Node.js
       uses: actions/setup-node@v7
       with:
-        node-version: 24
+        node-version: 26
 
     # Pinned for the same reason as golangci-lint below and govulncheck in its
     # own workflow: the compiler is part of the build, so changing it should be
@@ -53,7 +53,7 @@ runs:
 
     - name: Install ogen
       shell: bash
-      run: go install github.com/ogen-go/ogen/cmd/ogen@v1.20.2
+      run: go install github.com/ogen-go/ogen/cmd/ogen@v1.27.0
 
     # install-only, because build.sh runs the linter itself as its last step.
     # Running it here as well would lint twice and, worse, would mean a lint
@@ -68,7 +68,7 @@ runs:
       # installs, which is a separate thing from the action's own version.
       uses: golangci/golangci-lint-action@ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a # v9.3.0
       with:
-        version: v2.13.2
+        version: v2.16.0
         install-only: true
 
     - name: Build, test and lint
